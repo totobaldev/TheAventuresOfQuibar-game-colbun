@@ -1,0 +1,2 @@
+En iOS, el archivo equivalente a una APK de Android es el archivo .ipa. Sin embargo,
+iOS no permite extraer el .ipa directamente desde un dispositivo como sí ocurre con APK en Android.

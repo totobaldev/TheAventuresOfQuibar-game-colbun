@@ -1,0 +1,60 @@
+{
+  "box_name": "ar_cards",
+  "type_id": 0,
+  "schema": {
+    "ARCardModel": {
+      "fields": {
+        "id": {
+          "type": "String",
+          "hive_field": 0,
+          "constraints": ["PRIMARY_KEY", "NOT_NULL", "UNIQUE"]
+        },
+        "name": {
+          "type": "String",
+          "hive_field": 1,
+          "constraints": ["NOT_NULL"]
+        },
+        "description": {
+          "type": "String",
+          "hive_field": 2,
+          "constraints": ["NOT_NULL"]
+        },
+        "imagePath": {
+          "type": "String",
+          "hive_field": 3,
+          "constraints": ["NOT_NULL"]
+        },
+        "capturedAt": {
+          "type": "DateTime",
+          "hive_field": 4,
+          "constraints": ["NOT_NULL"]
+        },
+        "category": {
+          "type": "String",
+          "hive_field": 5,
+          "constraints": ["INDEXED"]
+        },
+        "isCaptured": {
+          "type": "bool",
+          "hive_field": 6,
+          "default": false
+        },
+        "rotation": {
+          "type": "double",
+          "hive_field": 7,
+          "default": 0.0
+        }
+      }
+    }
+  },
+  "sample_document": {
+    "id": "borrachito_001",
+    "name": "Borrachito",
+    "description": "Coleóptero endémico de la zona central de Chile...",
+    "imagePath": "assets/Animales/borrachito.png",
+    "capturedAt": "2025-12-09T15:30:00Z",
+    "category": "insectos",
+    "isCaptured": true,
+    "rotation": 3.14159
+  }
+}
