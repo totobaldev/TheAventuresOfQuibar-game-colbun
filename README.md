@@ -1,76 +1,86 @@
-# The Adventures Of Quibar - AR Museum App
+# The Adventures Of Quibar
 
-Aplicacion Flutter para exploracion tipo museo con experiencia AR gamificada.
-El usuario escanea elementos, detecta especies/objetos, captura tarjetas y construye su coleccion local.
+Aplicacion Flutter de exploracion museografica con experiencia AR gamificada.
+Escaneas objetos, detectas especies, capturas tarjetas y construyes una coleccion local.
 
-## Estado actual
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.9-0175C2?logo=dart&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-1f7a8c)
+![Status](https://img.shields.io/badge/Status-Activo-2ea44f)
+![License](https://img.shields.io/badge/License-Sin%20definir-lightgrey)
 
-- Proyecto activo con arquitectura por capas (core/data/domain/presentation)
-- Persistencia local con Hive
-- Reconocimiento de imagen con Google ML Kit (Image Labeling)
-- Flujo principal funcional: Splash -> Menu -> Camara AR -> Coleccion
+## Vista rapida
 
-## Funcionalidades principales
+| Splash / carga | Menu principal | Mascota / UI visual |
+| --- | --- | --- |
+| ![Splash](Mascota/load-img.png) | ![Home](Mascota/home.png) | ![Mascota](Mascota/curioso.png) |
 
-- Splash con video y audio de ambientacion
-- Pantalla de bienvenida con musica de fondo y configuracion basica
-- Solicitud y manejo de permiso de camara
-- Vista de camara con deteccion de objetos usando ML Kit
-- Efectos de feedback: particulas, vibracion y audio de captura
-- Guardado local de tarjetas capturadas
-- Pantalla de coleccion con detalle de tarjeta y opcion de eliminar registro
+Nota: estas imagenes son assets del proyecto. Puedes reemplazarlas por capturas reales de dispositivo cuando quieras.
 
-## Objetos detectables actuales
+## Flujo del juego
 
-Definidos en el modelo de museo:
+Splash -> Welcome -> Camara AR -> Deteccion -> Captura -> Coleccion
+
+## Tabla de funcionalidades
+
+| Funcionalidad | Descripcion | Estado |
+| --- | --- | --- |
+| Splash multimedia | Inicio con video + audio y transicion a menu | Activo |
+| Permiso de camara | Solicitud y manejo de estados denegado/permanente | Activo |
+| Deteccion con ML Kit | Reconocimiento de etiquetas y matching por heuristicas | Activo |
+| Feedback inmersivo | Particulas, audio y vibracion al capturar | Activo |
+| Persistencia local | Guardado de tarjetas en Hive | Activo |
+| Coleccion de tarjetas | Vista de tarjetas capturadas y detalle | Activo |
+| Olvidar tarjeta | Eliminar registro para recapturar | Activo |
+
+## Objetos detectables (actual)
 
 - El Borrachito (Insectos)
 - Martin Pescador (Aves)
 - Garza Chica (Aves)
 
-Referencia: lib/data/models/museum_object.dart
+Definicion de objetos: `lib/data/models/museum_object.dart`.
+
+## Arquitectura
+
+Arquitectura en capas:
+
+- `core`: constantes, tema, servicios base
+- `data`: modelos, datasources y repositorios concretos
+- `domain`: entidades, contratos y casos de uso
+- `presentation`: providers, pantallas y widgets
+
+Estructura resumida:
+
+```text
+lib/
+  core/
+  data/
+  domain/
+  presentation/
+  main.dart
+```
 
 ## Stack tecnico
 
 - Flutter + Dart
-- Provider para estado
-- Hive para almacenamiento local
-- camera + sensors_plus para experiencia AR basada en dispositivo
-- google_mlkit_image_labeling para deteccion de etiquetas
-- just_audio y vibration para feedback multimodal
+- Provider
+- Hive / Hive Flutter
+- camera
+- sensors_plus
+- google_mlkit_image_labeling
+- just_audio
+- vibration
 
-Dependencias y versiones principales: pubspec.yaml
-
-## Estructura del proyecto
-
-```
-lib/
-	core/
-		constants/
-		services/
-		theme/
-	data/
-		datasources/
-		models/
-		repositories/
-	domain/
-		entities/
-		repositories/
-		usecases/
-	presentation/
-		providers/
-		screens/
-		widgets/
-	main.dart
-```
+Dependencias completas: `pubspec.yaml`.
 
 ## Requisitos
 
 - Flutter SDK compatible con Dart 3.9.x
-- Android Studio/Xcode segun plataforma objetivo
-- Dispositivo o emulador con camara (para flujo AR)
+- Android Studio y/o Xcode
+- Dispositivo o emulador con camara para flujo AR
 
-## Como ejecutar
+## Instalacion y ejecucion
 
 1. Instalar dependencias:
 
@@ -78,7 +88,7 @@ lib/
 flutter pub get
 ```
 
-2. (Opcional) regenerar codigo Hive si cambian modelos anotados:
+2. (Opcional) regenerar codigo anotado de Hive:
 
 ```bash
 dart run build_runner build --delete-conflicting-outputs
@@ -92,27 +102,39 @@ flutter run
 
 ## Pruebas
 
-Ejecutar pruebas Flutter:
-
 ```bash
 flutter test
 ```
 
-## Assets relevantes
+## Contribucion
 
-- assets/Animales/
-- assets/scan_reference/
-- assets/sounds/
-- Mascota/
+Las contribuciones son bienvenidas.
 
-## Notas de repositorio
+1. Haz fork del repo.
+2. Crea una rama descriptiva (`feature/nueva-deteccion`, `fix/bug-camara`).
+3. Realiza cambios pequenos y enfocados.
+4. Ejecuta `flutter analyze` y `flutter test` antes de abrir PR.
+5. Abre un Pull Request explicando:
+   - Problema que resuelve
+   - Solucion aplicada
+   - Evidencia (capturas, video o logs)
 
-- Se ignoran artefactos generados de build para mantener el repo limpio.
-- Se excluyeron respaldos locales y archivos muy pesados del historial para evitar rechazos en GitHub.
+Convencion sugerida de commits:
 
-## Roadmap sugerido
+- `feat: ...`
+- `fix: ...`
+- `docs: ...`
+- `refactor: ...`
+- `chore: ...`
 
-- Mejorar precision de deteccion con pipeline propio por especie
-- Agregar mas objetos del museo y metadata educativa
-- Incorporar telemetria local de sesiones y progreso
-- Publicar guia de contribucion y convenciones de codigo
+## Notas del repositorio
+
+- Se ignoran artefactos generados de build para mantener historial limpio.
+- Se excluyeron respaldos locales y binarios muy pesados para evitar rechazos de push en GitHub.
+
+## Roadmap
+
+- Mejorar precision de deteccion por especie (pipeline dedicado)
+- Expandir catalogo de objetos con metadata educativa
+- Agregar telemetria local de progreso
+- Publicar CONTRIBUTING.md y plantilla de PR
